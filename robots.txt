@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kingdomofafricistan-dot.github.io/Allah-akbar/sitemap.xml
