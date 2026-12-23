@@ -191,29 +191,60 @@ function setHeaderBackground(index){const next=1-headerLayer,img=new Image();img
 setHeaderBackground(0);headerImages.slice(1).forEach(src=>{const image=new Image();image.src=src;});
 
 setInterval(()=>{headerIndex=(headerIndex+1)%headerImages.length;setHeaderBackground(headerIndex);},5000);
-// Browsers block audible autoplay until the visitor interacts with the page.
-// Speak the welcome once after the first interaction, with a visible replay control.
+// Try to greet immediately. If the browser blocks sound, retry on the visitor's first gesture.
 const welcomeButton=document.getElementById("welcomeAudio");
-let welcomePlayed=false;
-function playWelcome(){
- if(welcomePlayed||!("speechSynthesis" in window))return;
- welcomePlayed=true;
- const message=new SpeechSynthesisUtterance("مرحباً بكم في الموقع الرسمي لمملكة أفريقستان العربية الإسلامية. الدين ثم المملكة.");
- message.lang="ar";
- message.rate=.92;
- message.pitch=1;
- window.speechSynthesis.cancel();
- window.speechSynthesis.speak(message);
- if(welcomeButton)welcomeButton.textContent="🔊 إعادة الترحيب";
+const welcomeText="مرحباً بكم في الموقع الرسمي لمملكة أفريقستان العربية الإسلامية. الدين ثم المملكة.";
+let welcomeStarted=false;
+let welcomePending=false;
+function speakWelcome(){
+ if(welcomeStarted||!("speechSynthesis" in window))return;
+ try{
+  window.speechSynthesis.cancel();
+  const voices=window.speechSynthesis.getVoices();
+  const message=new SpeechSynthesisUtterance(welcomeText);
+  message.lang="ar-SA";
+  message.rate=.9;
+  message.pitch=1;
+  const arabicVoice=voices.find(v=>/^ar([-_]|$)/i.test(v.lang));
+  if(arabicVoice)message.voice=arabicVoice;
+  message.onstart=()=>{
+   welcomeStarted=true;
+   welcomePending=false;
+   if(welcomeButton)welcomeButton.textContent="🔊 إعادة الترحيب";
+  };
+  message.onerror=()=>{
+   welcomePending=true;
+   if(welcomeButton)welcomeButton.textContent="🔊 اضغط لتشغيل الترحيب";
+  };
+  window.speechSynthesis.speak(message);
+  welcomePending=true;
+ }catch(error){
+  welcomePending=true;
+  if(welcomeButton)welcomeButton.textContent="🔊 اضغط لتشغيل الترحيب";
+ }
 }
-welcomeButton?.addEventListener("click",playWelcome);
-const startWelcome=()=>{playWelcome();document.removeEventListener("pointerdown",startWelcome);document.removeEventListener("keydown",startWelcome);};
-document.addEventListener("pointerdown",startWelcome,{once:true});
-document.addEventListener("keydown",startWelcome,{once:true});
-
-
-
-
+function retryWelcome(){
+ if(welcomeStarted)return;
+ speakWelcome();
+}
+welcomeButton?.addEventListener("click",()=>{
+ if(welcomeStarted){
+  welcomeStarted=false;
+  window.speechSynthesis.cancel();
+ }
+ speakWelcome();
+});
+document.addEventListener("pointerdown",retryWelcome,{once:true});
+document.addEventListener("keydown",retryWelcome,{once:true});
+if("speechSynthesis" in window){
+ window.speechSynthesis.getVoices();
+ window.speechSynthesis.onvoiceschanged=()=>{
+  if(!welcomeStarted&&!welcomePending)speakWelcome();
+ };
+}
+if(document.readyState==="complete")speakWelcome();
+else window.addEventListener("load",speakWelcome,{once:true});
+setTimeout(()=>{if(!welcomeStarted&&!welcomePending)speakWelcome();},900);
 document.querySelectorAll(".send-form").forEach(form=>form.addEventListener("submit",async event=>{
 event.preventDefault();const status=form.querySelector(".status"),button=form.querySelector("button[type=submit]");if(!form.reportValidity())return;
 button.disabled=true;button.textContent="جارٍ الإرسال...";status.className="status";status.textContent="يُرجى الانتظار...";
