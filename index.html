@@ -65,7 +65,7 @@ header .wrap{position:relative;z-index:2}
 header:before{width:560px;height:560px;left:-180px;top:-250px;border-color:#e8d6a833}
 header:after{width:390px;height:390px;left:-90px;top:-165px;border-color:#e8d6a822}
 header .wrap{position:relative;z-index:1}
-
+.welcome-message{margin:22px auto 8px;padding:18px 24px;background:#fff;border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:12px;box-shadow:0 10px 28px #142b3809;color:var(--ink)}.welcome-message strong{display:block;color:var(--navy);font-size:17px}.welcome-message p{margin:5px 0;color:#60717b;font-size:14px}.welcome-message span{color:var(--green);font-weight:800;font-size:13px}
 
 h1{font-size:clamp(44px,7vw,78px);text-shadow:0 5px 24px #0007}
 .motto{font-size:clamp(19px,3vw,25px)}
@@ -118,6 +118,7 @@ footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 <p class="motto">مملكة أفريقستان العربية الإسلامية</p>
 <p>الدين ثم المملكة</p>
 </div><div class="header-background" aria-hidden="true"><div class="header-bg-layer visible"></div><div class="header-bg-layer"></div></div></header>
+<div class="wrap welcome-message" role="status" aria-label="رسالة ترحيب"><strong>مرحبًا بكم في الموقع الرسمي لمملكة أفريقستان العربية الإسلامية.</strong><p>يسعدنا استقبالكم، ونتمنى لكم تجربة ممتعة في تصفح موقعنا والتعرف على المملكة ومبادراتها.</p><span>الدين ثم المملكة.</span></div>
 <nav class="wrap" aria-label="التنقل الرئيسي">
 <a href="#about">عن الوزارة</a><a href="#relations">العلاقات الخارجية</a><a href="#statements">البيانات والإعلانات</a><a href="#protocol">المراسم والمراسلات</a><a href="#contact">اتصل بالوزارة</a>
 </nav>
@@ -187,55 +188,8 @@ function setHeaderBackground(index){const next=1-headerLayer,img=new Image();img
 setHeaderBackground(0);headerImages.slice(1).forEach(src=>{const image=new Image();image.src=src;});
 
 setInterval(()=>{headerIndex=(headerIndex+1)%headerImages.length;setHeaderBackground(headerIndex);},5000);
-// Start the welcome message on the visitor's first page movement/gesture.
-const welcomeText="مرحباً بكم في الموقع الرسمي لمملكة أفريقستان العربية الإسلامية. الدين ثم المملكة.";
-let welcomeStarted=false;
-let welcomeAttempted=false;
+// رسالة الترحيب نصية فقط؛ لا توجد أي محاولة لتشغيل الصوت.
 
-function playWelcome(){
- if(welcomeStarted||welcomeAttempted||!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;
- welcomeAttempted=true;
- try{
-  const synth=window.speechSynthesis;
-  if(synth.paused)synth.resume();
-  const utterance=new SpeechSynthesisUtterance(welcomeText);
-  utterance.lang="ar-EG";
-  utterance.rate=0.88;
-  utterance.pitch=1;
-  utterance.volume=1;
-  const voices=synth.getVoices();
-  const voice=voices.find(v=>/^ar[-_]eg$/i.test(v.lang))
-    ||voices.find(v=>/^ar([-_]|$)/i.test(v.lang));
-  if(voice)utterance.voice=voice;
-  utterance.onstart=()=>{welcomeStarted=true;};
-  utterance.onerror=()=>{
-   // Retry once with the browser's default voice if the selected voice fails.
-   if(voice&&!welcomeStarted){
-    try{
-     const fallback=new SpeechSynthesisUtterance(welcomeText);
-     fallback.lang="ar";
-     fallback.rate=0.88;
-     fallback.volume=1;
-     fallback.onstart=()=>{welcomeStarted=true;};
-     synth.speak(fallback);
-    }catch(e){}
-   }
-  };
-  synth.speak(utterance);
- }catch(error){
-  welcomeAttempted=false;
- }
-}
-
-// On phones, touchstart fires as the user begins the swipe; on desktop use wheel/pointer.
-function firstMovement(){
- if(welcomeStarted||welcomeAttempted)return;
- playWelcome();
-}
-document.addEventListener("touchstart",firstMovement,{once:true,capture:true,passive:true});
-document.addEventListener("pointerdown",firstMovement,{once:true,capture:true});
-document.addEventListener("wheel",firstMovement,{once:true,capture:true,passive:true});
-document.addEventListener("keydown",firstMovement,{once:true,capture:true});
 document.querySelectorAll(".send-form").forEach(form=>form.addEventListener("submit",async event=>{
 event.preventDefault();const status=form.querySelector(".status"),button=form.querySelector("button[type=submit]");if(!form.reportValidity())return;
 button.disabled=true;button.textContent="جارٍ الإرسال...";status.className="status";status.textContent="يُرجى الانتظار...";
