@@ -65,6 +65,9 @@ header .wrap{position:relative;z-index:2}
 header:before{width:560px;height:560px;left:-180px;top:-250px;border-color:#e8d6a833}
 header:after{width:390px;height:390px;left:-90px;top:-165px;border-color:#e8d6a822}
 header .wrap{position:relative;z-index:1}
+.welcome-audio{margin-top:18px;padding:10px 17px;border:1px solid #e8d6a8;border-radius:30px;background:rgba(4,20,29,.58);color:#fff;font:700 13px 'Cairo',sans-serif;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,transform .2s}
+.welcome-audio:hover{background:rgba(201,170,104,.28);transform:translateY(-2px)}
+
 h1{font-size:clamp(44px,7vw,78px);text-shadow:0 5px 24px #0007}
 .motto{font-size:clamp(19px,3vw,25px)}
 nav{border-radius:0 0 14px 14px;background:rgba(255,255,255,.94);box-shadow:0 12px 35px #0a263016}
@@ -178,8 +181,11 @@ const headerImages=[
 "https://i.guim.co.uk/img/media/728735546f4e594d60b6548814f98e87e73f8833/0_344_5184_3111/master/5184.jpg?auto=format&fit=crop&height=900&quality=85&s=ed269712ba1c3172b928b5b2a60a0d90&width=1200",
 "https://commonplacefacts.files.wordpress.com/2023/03/bir-tawil.jpg",
 "https://substackcdn.com/image/fetch/%24s_%21sO6G%21%2Cw_1456%2Cc_limit%2Cf_auto%2Cq_auto%3Agood%2Cfl_progressive%3Asteep/https%3A/substack-post-media.s3.amazonaws.com/public/images/593bb9cc-a36b-4354-8ccb-43f9c36fd719_2048x1365.jpeg",
-"https://saharaoverland.files.wordpress.com/2018/01/birtrig.jpg?w=1200"
+"https://saharaoverland.files.wordpress.com/2018/01/birtrig.jpg?w=1200",
+"https://commons.wikimedia.org/wiki/Special:FilePath/Satellite_image_of_Bir_Tawil.jpg?width=1800",
+"https://commons.wikimedia.org/wiki/Special:FilePath/Topographic_Map_of_Bir_Tawil.png?width=1800"
 ];
+// The two final frames are a NASA satellite view and a topographic map.
 const headerLayers=[...document.querySelectorAll(".header-bg-layer")];let headerIndex=0,headerLayer=0;
 function setHeaderBackground(index){const next=1-headerLayer,img=new Image();img.onload=()=>{headerLayers[next].style.backgroundImage="url('"+headerImages[index]+"')";headerLayers[next].classList.add("visible");headerLayers[headerLayer].classList.remove("visible");headerLayer=next;};img.onerror=()=>{const fallback="https://commonplacefacts.files.wordpress.com/2023/03/bir-tawil.jpg";if(headerImages[index]!==fallback){const retry=new Image();retry.onload=()=>{headerLayers[next].style.backgroundImage="url('"+fallback+"')";headerLayers[next].classList.add("visible");headerLayers[headerLayer].classList.remove("visible");headerLayer=next;};retry.src=fallback;}};img.src=headerImages[index];}
 setHeaderBackground(0);headerImages.slice(1).forEach(src=>{const image=new Image();image.src=src;});
