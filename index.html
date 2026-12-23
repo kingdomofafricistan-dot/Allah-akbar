@@ -32,6 +32,23 @@ nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content
 footer{background:#04131e;color:#c4d0d6;border-top:4px solid var(--gold);margin-top:54px;padding:30px 0 36px;font-size:13px}footer p{margin:6px 0}
 @media(max-width:600px){header{padding:30px 0 38px}h1{font-size:40px}.hero,.card,.form-card{padding:19px}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap;font-size:12px;padding:10px 12px}.emblem{width:84px;height:57px}section{padding:23px 0 5px}section>h2{font-size:24px}.actions .button{flex:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+.landscape{margin:24px auto 8px;position:relative;overflow:hidden;border-radius:12px;background:#071b2a;box-shadow:0 18px 42px #071b2a24}
+.landscape-head{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:22px 25px;color:#fff;background:linear-gradient(110deg,#071b2a,#17463e)}
+.landscape-head h2{margin:0;color:#fff;font-size:clamp(22px,3vw,30px)}.landscape-head p{margin:4px 0 0;color:#c9d9d9;font-size:13px}
+.slide-frame{height:clamp(240px,48vw,510px);position:relative;background:#172c33}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.slide.active{opacity:1;pointer-events:auto}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#06131bd9)}
+.slide-caption{position:absolute;z-index:2;bottom:23px;right:25px;left:25px;color:#fff;text-shadow:0 2px 12px #000;font-size:clamp(15px,2vw,21px);font-weight:800}
+.slide-caption small{display:block;font-size:11px;font-weight:500;color:#e1e7e6}
+.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:#081b27;color:#dce6e7}
+.dots{display:flex;gap:8px}.dot{width:9px;height:9px;border:0;border-radius:50%;background:#71828a;padding:0;cursor:pointer}.dot.active{background:#e1c27f;width:25px;border-radius:8px}
+.gallery-credit{font-size:11px;color:#b9c7cb}.gallery-credit a{color:#e5d19c}
+@media(max-width:600px){.landscape-head{display:block;padding:17px}.slide-caption{right:16px;left:16px;bottom:15px}.gallery-controls{padding:11px}.gallery-credit{max-width:72%;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+
 </style>
 </head>
 <body>
@@ -47,6 +64,17 @@ footer{background:#04131e;color:#c4d0d6;border-top:4px solid var(--gold);margin-
 <a href="#about">عن الوزارة</a><a href="#relations">العلاقات الخارجية</a><a href="#statements">البيانات والإعلانات</a><a href="#protocol">المراسم والمراسلات</a><a href="#contact">اتصل بالوزارة</a>
 </nav>
 <main class="wrap">
+<section class="landscape" aria-label="صور طبيعة بئر طويل">
+<div class="landscape-head"><div><h2>طبيعة بئر طويل</h2><p>مشاهد حقيقية للصحراء والجبال والتكوينات الصخرية في المنطقة.</p></div><span class="seal">معرض صور متجدد</span></div>
+<div class="slide-frame" id="birTawilGallery">
+<figure class="slide active"><img src="https://img.okezone.com/content/2024/06/10/406/3019496/bir_tawil-W3Py_large.JPG" alt="تل صخري وسط صحراء بئر طويل" loading="eager"><figcaption class="slide-caption">التلال الصخرية في بئر طويل<small>صورة منشورة عن بئر طويل – Okezone</small></figcaption></figure>
+<figure class="slide"><img src="https://cs20.pikabu.ru/s/2025/03/23/16/76t6t2wk_lg.png" alt="رمال ذهبية بين التلال الصخرية في بئر طويل" loading="lazy"><figcaption class="slide-caption">الكثبان الرملية والتضاريس الصخرية<small>صورة منشورة عن بئر طويل – Pikabu</small></figcaption></figure>
+<figure class="slide"><img src="https://i.guim.co.uk/img/media/728735546f4e594d60b6548814f98e87e73f8833/0_344_5184_3111/master/5184.jpg?auto=format&fit=crop&height=900&quality=85&s=ed269712ba1c3172b928b5b2a60a0d90&width=1200" alt="امتداد صحراوي واسع في بئر طويل" loading="lazy"><figcaption class="slide-caption">الامتداد الصحراوي المفتوح<small>صورة ميدانية – The Guardian</small></figcaption></figure>
+<figure class="slide"><img src="https://commonplacefacts.files.wordpress.com/2023/03/bir-tawil.jpg" alt="رمال وتكوينات جبلية في بئر طويل" loading="lazy"><figcaption class="slide-caption">تكوينات جبلية ورمال الصحراء<small>صورة منشورة عن بئر طويل – Commonplace Facts</small></figcaption></figure>
+<figure class="slide"><img src="https://cdn.hk01.com/di/media/images/dw/20211110/535137411601010688176935.jpeg/CqdRdITmNJX0xVYBWUXjRSaG7ArZevSdvSL9BL0i_QQ" alt="استكشاف منطقة صخرية في بئر طويل" loading="lazy"><figcaption class="slide-caption">مشهد من استكشاف المنطقة<small>صورة منشورة عن بئر طويل – HK01</small></figcaption></figure>
+</div>
+<div class="gallery-controls"><div class="dots" aria-label="اختيار الصورة"><button class="dot active" aria-label="الصورة 1"></button><button class="dot" aria-label="الصورة 2"></button><button class="dot" aria-label="الصورة 3"></button><button class="dot" aria-label="الصورة 4"></button><button class="dot" aria-label="الصورة 5"></button></div><div class="gallery-credit">مصادر الصور: <a href="https://women.okezone.com/read/2024/06/10/406/3019496/bir-tawil-daerah-tandus-tak-bertuan-paling-tidak-diinginkan-di-dunia" target="_blank" rel="noopener">Okezone</a> · <a href="https://www.theguardian.com/world/2016/mar/03/welcome-to-the-land-that-no-country-wants-bir-tawil" target="_blank" rel="noopener">The Guardian</a> · <a href="https://commonplacefacts.com/2023/03/17/bir-tawil-last-unclaimed-land-on-planet/" target="_blank" rel="noopener">Commonplace Facts</a></div></div>
+</section>
 <div class="hero">
 <h2>بوابة وزارة الخارجية</h2>
 <p>منصة مخصصة للتعريف بمهام وزارة الخارجية في إطار مشروع مملكة أفريقستان العربية الإسلامية، واستقبال المراسلات والاستفسارات المتعلقة بالتواصل الخارجي والشؤون الدبلوماسية للمشروع.</p>
@@ -94,6 +122,12 @@ footer{background:#04131e;color:#c4d0d6;border-top:4px solid var(--gold);margin-
 </main>
 <footer><div class="wrap"><p>© وزارة الخارجية - مملكة أفريقستان العربية الإسلامية.</p><p>هذا الموقع واجهة تعريفية وتواصلية لمشروع أفريقستان، ولا يثبت قيام دولة ذات سيادة أو اعترافاً دولياً أو اعتماداً دبلوماسياً.</p><p>تُستخدم بيانات نموذج المراسلة لغرض الرد على الرسائل عبر خدمة استقبال خارجية.</p></div></footer>
 <script>
+
+const slides=[...document.querySelectorAll(".slide")],dots=[...document.querySelectorAll(".dot")];let current=0,timer;
+function showSlide(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle("active",i===current));dots.forEach((d,i)=>d.classList.toggle("active",i===current));}
+function restartGallery(){clearInterval(timer);timer=setInterval(()=>showSlide(current+1),6000)}
+dots.forEach((dot,i)=>dot.addEventListener("click",()=>{showSlide(i);restartGallery()}));restartGallery();
+
 document.querySelectorAll(".send-form").forEach(form=>form.addEventListener("submit",async event=>{
 event.preventDefault();const status=form.querySelector(".status"),button=form.querySelector("button[type=submit]");if(!form.reportValidity())return;
 button.disabled=true;button.textContent="جارٍ الإرسال...";status.className="status";status.textContent="يُرجى الانتظار...";
