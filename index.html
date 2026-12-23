@@ -102,6 +102,10 @@ footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 @media(max-width:600px){header{min-height:430px;padding:50px 0 56px}h1{font-size:43px}.landscape{margin:20px auto;border-radius:13px}.landscape-head{padding:20px}.slide-frame{height:340px}.gallery-controls{align-items:flex-start}.gallery-arrows{width:100%;justify-content:space-between}.gallery-credit{max-width:100%}.hero{margin-top:20px}.card{padding:21px}}
 
 .landscape,.landscape-head,.slide-frame,.gallery-controls{display:none!important}
+
+.welcome-audio{margin-top:17px;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #ffffff88;border-radius:30px;background:#ffffff18;color:#fff;font:700 13px 'Cairo',sans-serif;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
+.welcome-audio:hover{background:#ffffff30;border-color:#e8d6a8}
+.welcome-audio:focus-visible{outline:2px solid #e8d6a8;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -113,6 +117,7 @@ footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 <h1>وزارة الخارجية</h1>
 <p class="motto">مملكة أفريقستان العربية الإسلامية</p>
 <p>الدين ثم المملكة</p>
+<button type="button" class="welcome-audio" id="welcomeAudio" aria-label="تشغيل رسالة الترحيب الصوتية">🔊 تشغيل الترحيب</button>
 </div><div class="header-background" aria-hidden="true"><div class="header-bg-layer visible"></div><div class="header-bg-layer"></div></div></header>
 <nav class="wrap" aria-label="التنقل الرئيسي">
 <a href="#about">عن الوزارة</a><a href="#relations">العلاقات الخارجية</a><a href="#statements">البيانات والإعلانات</a><a href="#protocol">المراسم والمراسلات</a><a href="#contact">اتصل بالوزارة</a>
@@ -178,7 +183,28 @@ const headerImages=[
 const headerLayers=[...document.querySelectorAll(".header-bg-layer")];let headerIndex=0,headerLayer=0;
 function setHeaderBackground(index){const next=1-headerLayer,img=new Image();img.onload=()=>{headerLayers[next].style.backgroundImage="url('"+headerImages[index]+"')";headerLayers[next].classList.add("visible");headerLayers[headerLayer].classList.remove("visible");headerLayer=next;};img.onerror=()=>{const fallback="https://commonplacefacts.files.wordpress.com/2023/03/bir-tawil.jpg";if(headerImages[index]!==fallback){const retry=new Image();retry.onload=()=>{headerLayers[next].style.backgroundImage="url('"+fallback+"')";headerLayers[next].classList.add("visible");headerLayers[headerLayer].classList.remove("visible");headerLayer=next;};retry.src=fallback;}};img.src=headerImages[index];}
 setHeaderBackground(0);headerImages.slice(1).forEach(src=>{const image=new Image();image.src=src;});
+
 setInterval(()=>{headerIndex=(headerIndex+1)%headerImages.length;setHeaderBackground(headerIndex);},5000);
+// Browsers block audible autoplay until the visitor interacts with the page.
+// Speak the welcome once after the first interaction, with a visible replay control.
+const welcomeButton=document.getElementById("welcomeAudio");
+let welcomePlayed=false;
+function playWelcome(){
+ if(welcomePlayed||!("speechSynthesis" in window))return;
+ welcomePlayed=true;
+ const message=new SpeechSynthesisUtterance("مرحباً بكم في الموقع الرسمي لمملكة أفريقستان العربية الإسلامية. الدين ثم المملكة.");
+ message.lang="ar";
+ message.rate=.92;
+ message.pitch=1;
+ window.speechSynthesis.cancel();
+ window.speechSynthesis.speak(message);
+ if(welcomeButton)welcomeButton.textContent="🔊 إعادة الترحيب";
+}
+welcomeButton?.addEventListener("click",playWelcome);
+const startWelcome=()=>{playWelcome();document.removeEventListener("pointerdown",startWelcome);document.removeEventListener("keydown",startWelcome);};
+document.addEventListener("pointerdown",startWelcome,{once:true});
+document.addEventListener("keydown",startWelcome,{once:true});
+
 
 
 
