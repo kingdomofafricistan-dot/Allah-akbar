@@ -47,7 +47,7 @@ footer{background:#04131e;color:#c4d0d6;border-top:4px solid var(--gold);margin-
 .dots{display:flex;gap:8px}.dot{width:9px;height:9px;border:0;border-radius:50%;background:#71828a;padding:0;cursor:pointer}.dot.active{background:#e1c27f;width:25px;border-radius:8px}
 .gallery-credit{font-size:11px;color:#b9c7cb}.gallery-credit a{color:#e5d19c}
 @media(max-width:600px){.landscape-head{display:block;padding:17px}.slide-caption{right:16px;left:16px;bottom:15px}.gallery-controls{padding:11px}.gallery-credit{max-width:72%;line-height:1.5}}
-@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+@media(prefers-reduced-motion:reduce){.slide,.slide img,.slide-caption{transition:none!important;animation:none!important}.slide-caption{opacity:1;transform:none}}
 
 
 /* Visual redesign inspired by editorial travel and modern institutional websites */
@@ -66,8 +66,11 @@ nav a{font-size:13px}
 .landscape-head p{font-size:14px}
 .eyebrow{display:block;color:#dfc68e;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:6px}
 .slide-frame{height:clamp(270px,52vw,590px);background:#0b1c24}
-.slide img{filter:saturate(.92);transition:transform 7s ease,filter .5s}
-.slide.active img{transform:scale(1.035);filter:saturate(1.06)}
+.slide img{filter:saturate(.92);transform:scale(1.08);transition:filter .8s ease}
+.slide.active img{animation:screenDrift 6s ease-in-out both;filter:saturate(1.08)}
+@keyframes screenDrift{0%{transform:scale(1.02) translate3d(0,0,0)}100%{transform:scale(1.14) translate3d(-1.2%,.6%,0)}}
+.slide-caption{opacity:0;transform:translateY(12px);transition:opacity .8s ease .25s,transform .8s ease .25s}
+.slide.active .slide-caption{opacity:1;transform:translateY(0)}
 .slide:after{inset:20% 0 0;background:linear-gradient(transparent 15%,rgba(3,14,20,.78))}
 .slide-caption{right:clamp(20px,5vw,58px);bottom:clamp(20px,4vw,42px);font-size:clamp(19px,2.7vw,29px)}
 .slide-caption small{font-size:12px;margin-top:5px;color:#e6e5df}
@@ -164,7 +167,9 @@ footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 
 const slides=[...document.querySelectorAll(".slide")],dots=[...document.querySelectorAll(".dot")];let current=0,timer;
 function showSlide(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle("active",i===current));dots.forEach((d,i)=>d.classList.toggle("active",i===current));}
-function restartGallery(){clearInterval(timer);timer=setInterval(()=>showSlide(current+1),6000)}
+function restartGallery(){clearInterval(timer);timer=setInterval(()=>showSlide(current+1),5000)}
+// Preload the complete slideshow so every transition is ready when it appears.
+slides.forEach(slide=>{const img=slide.querySelector("img");if(img){img.loading="eager";const preload=new Image();preload.src=img.currentSrc||img.src;}})
 dots.forEach((dot,i)=>dot.addEventListener("click",()=>{showSlide(i);restartGallery()}));
 document.getElementById("galleryPrev")?.addEventListener("click",()=>{showSlide(current-1);restartGallery()});
 document.getElementById("galleryNext")?.addEventListener("click",()=>{showSlide(current+1);restartGallery()});
