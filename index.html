@@ -16,64 +16,33 @@
 <meta name="twitter:card" content="summary">
 <title>وزارة الخارجية | مملكة أفريقستان العربية الإسلامية</title>
 <style>
-:root{--navy:#071827;--navy2:#102b40;--green:#145b3a;--gold:#c6a45a;--gold2:#e3cf9b;--paper:#f3f1eb;--white:#fff;--ink:#172635;--muted:#657585;--line:#d9d5ca;--sky:#55c9f2;--lime:#d9e85b;--red:#e53945}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
-a{color:#145b83}
-.wrap{width:min(1120px,92%);margin:auto}
-.flag{height:10px;background:linear-gradient(to bottom,var(--sky) 0 33.33%,var(--lime) 33.33% 66.66%,var(--green) 66.66%)}
-header{position:relative;text-align:center;padding:36px 0 30px;background:linear-gradient(135deg,#061523,#12334a);color:#fff;border-bottom:4px solid var(--gold)}
-.emblem{width:112px;height:75px;margin:0 auto 14px;position:relative;background:linear-gradient(to bottom,var(--sky) 0 33.33%,var(--lime) 33.33% 66.66%,var(--green) 66.66%);box-shadow:0 7px 22px #0005;border:1px solid #ffffff55}
-.emblem:after{content:"★";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--red);font-size:42px;line-height:1}
-h1{font-size:clamp(27px,4.5vw,42px);line-height:1.4;margin:8px 0;color:#fff;letter-spacing:.2px}
-.motto{color:var(--gold2);font-weight:bold;font-size:19px;margin:5px}
-header p{color:#d9e2e9;margin:5px 0}
-.seal{display:inline-block;border:1px solid #bda66e;border-radius:3px;padding:3px 13px;color:var(--gold2);font-size:13px;letter-spacing:.2px}
-nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 15px #14283a12}
-nav a{color:#19364d;padding:7px 13px;text-decoration:none;font-size:14px;border-bottom:2px solid transparent}
-nav a:hover,nav a:focus{color:#805f1e;border-bottom-color:var(--gold)}
-.hero,.card,.form-card{background:var(--white);border:1px solid var(--line);border-radius:5px;box-shadow:0 5px 18px #1726350a}
-.hero{margin:26px auto 18px;padding:28px;border-top:3px solid var(--gold)}
-.hero h2{color:#12344b;margin:0 0 10px;font-size:25px}
-.hero p{margin:8px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-section{padding:20px 0}
-section>h2{font-size:24px;margin:0 0 14px;color:#123b55;border-right:4px solid var(--gold);padding-right:12px}
-.section-intro{color:var(--muted);margin-top:-5px}
-.card{padding:22px}
-.card h3{margin:0 0 8px;color:#174a3a;font-size:18px}
-.card p:last-child{margin-bottom:0}
-.tag{display:inline-block;padding:2px 10px;font-size:12px;background:#e5efe8;color:#145b3a;border:1px solid #c9ddce;border-radius:3px}
-.pending{background:#f7f0dc;color:#73591d;border-color:#e8d9aa}
-.note{color:#637282;font-size:13px}
-.button{display:inline-block;background:#145b3a;color:#fff;text-decoration:none;padding:10px 18px;border:1px solid #145b3a;border-radius:3px;font-weight:bold;cursor:pointer;font:inherit}
-.button:hover{background:#0d432b}
-.button.secondary{background:#fff;color:#173c55;border:1px solid #9eacb7}
-.button.secondary:hover{background:#edf2f4}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-label{display:block;font-size:14px;color:#253e51;margin:8px 0 3px;font-weight:bold}
-input,select,textarea{width:100%;padding:12px;border-radius:3px;border:1px solid #c9cfd3;background:#fff;color:#172635;font:inherit}
-textarea{min-height:115px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid #8eb6c8;border-color:#477a91}
-.form-card{padding:22px}
-.status{margin-top:12px;font-size:14px;color:#145b3a}.status.error{color:#a32929}
-.contact-address{direction:ltr;display:inline-block;font-weight:bold;color:#123b55}
-footer{background:#081a29;color:#d6dfe5;border-top:4px solid var(--gold);margin-top:34px;padding:26px 0 34px;font-size:13px}
-footer p{margin:6px 0}
-@media(max-width:600px){header{padding:28px 0 23px}.hero,.card,.form-card{padding:17px}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap;font-size:13px;padding:7px 10px}.emblem{width:96px;height:64px}}
+:root{--navy:#071b2a;--green:#176044;--gold:#c9aa68;--gold2:#e8d6a8;--paper:#f5f3ed;--ink:#182c38;--muted:#687985;--line:#e3dfd4;--sky:#62c9ef;--lime:#dce75b;--red:#e33c49}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cairo',Tahoma,sans-serif;line-height:1.9}a{color:inherit}.wrap{width:min(1160px,92%);margin:auto}
+.flag{height:7px;background:linear-gradient(to bottom,var(--sky) 0 33.33%,var(--lime) 33.33% 66.66%,var(--green) 66.66%)}
+header{position:relative;overflow:hidden;text-align:right;padding:42px 0 58px;background:radial-gradient(ellipse at 78% 10%,#1c4b56 0,transparent 36%),linear-gradient(125deg,#061521,#0c2b3d 65%,#123e38);color:#fff}
+header:before,header:after{content:"";position:absolute;border:1px solid #d6bd7c22;border-radius:50%;pointer-events:none}header:before{width:440px;height:440px;left:-160px;top:-250px}header:after{width:300px;height:300px;left:-90px;top:-180px}
+.emblem{width:92px;height:62px;margin:0 0 18px;position:relative;background:linear-gradient(to bottom,var(--sky) 0 33.33%,var(--lime) 33.33% 66.66%,var(--green) 66.66%);box-shadow:0 10px 30px #0005;border:1px solid #ffffff66}.emblem:after{content:"★";position:absolute;left:50%;top:50%;transform:translate(-50%,-53%);color:var(--red);font-size:36px;line-height:1}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.25;margin:13px 0 8px;color:#fff;letter-spacing:-1px;font-weight:900}.motto{color:var(--gold2);font-weight:bold;font-size:21px;margin:5px 0}.seal{display:inline-block;border:1px solid #bda66e;border-radius:30px;padding:5px 15px;color:var(--gold2);font-size:12px;background:#ffffff08}header p{color:#d9e2e9;margin:8px 0}
+nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px 12px;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 8px 25px #071b2a0b}nav a{color:#34505e;padding:10px 15px;text-decoration:none;font-size:13px;font-weight:700;border-bottom:2px solid transparent;transition:.2s}nav a:hover,nav a:focus{color:var(--green);border-bottom-color:var(--gold)}
+.hero,.card,.form-card{background:#fff;border:1px solid var(--line);border-radius:9px;box-shadow:0 8px 26px #142b3809}.hero{margin:26px auto 18px;padding:30px;border-top:3px solid var(--gold)}.hero h2{color:var(--navy);margin:0 0 10px;font-size:26px}.hero p{margin:8px 0;color:#526671}.hero .note{color:#687985}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}section{padding:28px 0 8px}section>h2{font-size:clamp(24px,3vw,32px);margin:0 0 18px;color:var(--navy);border:0;padding:0;display:flex;align-items:center;gap:12px}section>h2:before{content:"";height:29px;width:4px;border-radius:4px;background:var(--gold)}.section-intro{color:var(--muted);margin-top:-8px}
+.card{padding:24px;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #142b3812}.card h3{margin:0 0 8px;color:#176044;font-size:18px}.card p{color:#60717b;font-size:14px}.tag{display:inline-block;padding:3px 11px;font-size:11px;font-weight:800;background:#eaf2ec;color:#176044;border:1px solid #d3e3d7;border-radius:30px}.pending{background:#f8f1df;color:#876a2d;border-color:#ebdfbd}.note{color:#687985;font-size:12px}
+.button{display:inline-flex;align-items:center;justify-content:center;background:var(--green);color:#fff;text-decoration:none;padding:11px 19px;border:1px solid var(--green);border-radius:5px;font-weight:800;cursor:pointer;font:700 14px 'Cairo',sans-serif;transition:.2s}.button:hover{background:#0d432b;transform:translateY(-2px)}.button.secondary{background:#fff;color:#173c55;border:1px solid #b9c5c9}.button.secondary:hover{background:#edf2f4}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}label{display:block;font-size:13px;color:#304653;margin:10px 0 5px;font-weight:800}input,select,textarea{width:100%;padding:12px 13px;border-radius:5px;border:1px solid #d5dcd9;background:#fcfcfa;color:var(--ink);font:14px 'Cairo',sans-serif}textarea{min-height:125px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #b9d4c7;border-color:#4c866d}.form-card{padding:25px}.status{margin-top:12px;font-size:13px;color:var(--green)}.status.error{color:#a32929}.contact-address{direction:ltr;display:inline-block;font-weight:bold;color:#123b55}
+footer{background:#04131e;color:#c4d0d6;border-top:4px solid var(--gold);margin-top:54px;padding:30px 0 36px;font-size:13px}footer p{margin:6px 0}
+@media(max-width:600px){header{padding:30px 0 38px}h1{font-size:40px}.hero,.card,.form-card{padding:19px}nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}nav a{white-space:nowrap;font-size:12px;padding:10px 12px}.emblem{width:84px;height:57px}section{padding:23px 0 5px}section>h2{font-size:24px}.actions .button{flex:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="flag" aria-hidden="true"></div>
-<header class="wrap">
+<header><div class="wrap">
 <div class="emblem" role="img" aria-label="علم مملكة أفريقستان: سماوي وأصفر ليموني مائل للأخضر وأخضر ونجمة حمراء"></div>
 <span class="seal">البوابة الرسمية للتواصل الخارجي</span>
 <h1>وزارة الخارجية</h1>
 <p class="motto">مملكة أفريقستان العربية الإسلامية</p>
 <p>الدين ثم المملكة</p>
-</header>
+</div></header>
 <nav class="wrap" aria-label="التنقل الرئيسي">
 <a href="#about">عن الوزارة</a><a href="#relations">العلاقات الخارجية</a><a href="#statements">البيانات والإعلانات</a><a href="#protocol">المراسم والمراسلات</a><a href="#contact">اتصل بالوزارة</a>
 </nav>
