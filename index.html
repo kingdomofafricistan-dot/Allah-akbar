@@ -234,8 +234,8 @@ welcomeButton?.addEventListener("click",()=>{
  }
  speakWelcome();
 });
-document.addEventListener("pointerdown",retryWelcome,{once:true});
-document.addEventListener("keydown",retryWelcome,{once:true});
+document.addEventListener("pointerdown",event=>{if(event.target===welcomeButton)return;if(!welcomeStarted){window.speechSynthesis?.cancel();welcomePending=false;retryWelcome();}},{once:true});
+document.addEventListener("keydown",()=>{if(!welcomeStarted){window.speechSynthesis?.cancel();welcomePending=false;retryWelcome();}},{once:true});
 if("speechSynthesis" in window){
  window.speechSynthesis.getVoices();
  window.speechSynthesis.onvoiceschanged=()=>{
