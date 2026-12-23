@@ -52,12 +52,16 @@ footer{background:#04131e;color:#c4d0d6;border-top:4px solid var(--gold);margin-
 
 /* Visual redesign inspired by editorial travel and modern institutional websites */
 body{background:#f2f0e9;color:#142b35}
-header{min-height:520px;display:flex;align-items:center;isolation:isolate;background:#071b2a;padding:70px 0 82px}
-.hero-slideshow{position:absolute;inset:0;z-index:0;overflow:hidden;background:#071b2a}
-.hero-slideshow:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,18,27,.84),rgba(5,29,39,.55) 58%,rgba(7,32,37,.42)),linear-gradient(0deg,rgba(3,15,22,.38),transparent 55%)}
-.hero-slideshow .slide{z-index:0}
-.hero-slideshow .slide-caption{display:none}
-header .wrap{z-index:3}
+
+/* Full-bleed photographic background slideshow behind the page title */
+header{position:relative;isolation:isolate;min-height:520px;display:flex;align-items:center;overflow:hidden;background:#071b2a;padding:70px 0 82px}
+.header-background{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.header-bg-layer{position:absolute;inset:0;background-position:center 48%;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.4s ease;transform:scale(1.015)}
+.header-bg-layer.visible{opacity:1}
+.header-background:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,18,27,.78),rgba(5,29,39,.48) 58%,rgba(7,32,37,.34)),linear-gradient(0deg,rgba(3,15,22,.35),transparent 58%);pointer-events:none}
+header .wrap{position:relative;z-index:2}
+@media(max-width:600px){header{min-height:430px;padding:50px 0 56px}}
+
 header:before{width:560px;height:560px;left:-180px;top:-250px;border-color:#e8d6a833}
 header:after{width:390px;height:390px;left:-90px;top:-165px;border-color:#e8d6a822}
 header .wrap{position:relative;z-index:1}
@@ -96,6 +100,8 @@ input,select,textarea{border-radius:9px;padding:14px}
 .button{border-radius:8px;padding:12px 22px}
 footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 @media(max-width:600px){header{min-height:430px;padding:50px 0 56px}h1{font-size:43px}.landscape{margin:20px auto;border-radius:13px}.landscape-head{padding:20px}.slide-frame{height:340px}.gallery-controls{align-items:flex-start}.gallery-arrows{width:100%;justify-content:space-between}.gallery-credit{max-width:100%}.hero{margin-top:20px}.card{padding:21px}}
+
+.landscape,.landscape-head,.slide-frame,.gallery-controls{display:none!important}
 </style>
 </head>
 <body>
@@ -107,7 +113,7 @@ footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 <h1>وزارة الخارجية</h1>
 <p class="motto">مملكة أفريقستان العربية الإسلامية</p>
 <p>الدين ثم المملكة</p>
-</div><div class="hero-slideshow" id="birTawilGallery" aria-label="عرض صور بئر طويل تلقائي"><figure class="slide active"><img src="https://st3.idealista.it/news/archivie/styles/fullwidth_xl/public/2026-02/1_bir-tawil.jpg?VersionId=gkztARckhvDyR1Wswu5JqRQh3BnMUDcx&itok=PoCyQzel" data-fallback="https://commonplacefacts.files.wordpress.com/2023/03/bir-tawil.jpg" alt="تلال صخرية ورمال ذهبية في بئر طويل" loading="eager" referrerpolicy="no-referrer"><figcaption class="slide-caption">التلال الصخرية والرمال الذهبية<small>صورة منشورة عن بئر طويل – Idealista</small></figcaption></figure><figure class="slide"><img src="https://i.guim.co.uk/img/media/728735546f4e594d60b6548814f98e87e73f8833/0_344_5184_3111/master/5184.jpg?auto=format&fit=crop&height=900&quality=85&s=ed269712ba1c3172b928b5b2a60a0d90&width=1200" data-fallback="https://substackcdn.com/image/fetch/%24s_%21sO6G%21%2Cw_1456%2Cc_limit%2Cf_auto%2Cq_auto%3Agood%2Cfl_progressive%3Asteep/https%3A/substack-post-media.s3.amazonaws.com/public/images/593bb9cc-a36b-4354-8ccb-43f9c36fd719_2048x1365.jpeg" alt="امتداد صحراوي واسع في بئر طويل" loading="lazy" referrerpolicy="no-referrer"><figcaption class="slide-caption">الأفق الصحراوي المفتوح<small>رحلة ميدانية – The Guardian</small></figcaption></figure><figure class="slide"><img src="https://commonplacefacts.files.wordpress.com/2023/03/bir-tawil.jpg" data-fallback="https://st3.idealista.it/news/archivie/styles/fullwidth_xl/public/2026-02/1_bir-tawil.jpg?VersionId=gkztARckhvDyR1Wswu5JqRQh3BnMUDcx&itok=PoCyQzel" alt="تكوينات صخرية داكنة وسط رمال بئر طويل" loading="lazy" referrerpolicy="no-referrer"><figcaption class="slide-caption">التكوينات الصخرية في قلب الصحراء<small>صورة منشورة عن بئر طويل – Commonplace Facts</small></figcaption></figure><figure class="slide"><img src="https://substackcdn.com/image/fetch/%24s_%21sO6G%21%2Cw_1456%2Cc_limit%2Cf_auto%2Cq_auto%3Agood%2Cfl_progressive%3Asteep/https%3A/substack-post-media.s3.amazonaws.com/public/images/593bb9cc-a36b-4354-8ccb-43f9c36fd719_2048x1365.jpeg" data-fallback="https://i.guim.co.uk/img/media/728735546f4e594d60b6548814f98e87e73f8833/0_344_5184_3111/master/5184.jpg?auto=format&fit=crop&height=900&quality=85&s=ed269712ba1c3172b928b5b2a60a0d90&width=1200" alt="مركبة استكشافية وسط صحراء بئر طويل" loading="lazy" referrerpolicy="no-referrer"><figcaption class="slide-caption">رحلات الاستكشاف عبر الصحراء<small>توثيق رحلة ميدانية – Travel Tramp</small></figcaption></figure><figure class="slide"><img src="https://saharaoverland.files.wordpress.com/2018/01/birtrig.jpg?w=1200" data-fallback="https://commonplacefacts.files.wordpress.com/2023/03/bir-tawil.jpg" alt="قمة صخرية في بئر طويل وقت الشروق" loading="lazy" referrerpolicy="no-referrer"><figcaption class="slide-caption">الشروق فوق المرتفعات الصخرية<small>صورة ميدانية – Sahara Overland</small></figcaption></figure></div></header>
+</div><div class="header-background" aria-hidden="true"><div class="header-bg-layer visible"></div><div class="header-bg-layer"></div></div></header>
 <nav class="wrap" aria-label="التنقل الرئيسي">
 <a href="#about">عن الوزارة</a><a href="#relations">العلاقات الخارجية</a><a href="#statements">البيانات والإعلانات</a><a href="#protocol">المراسم والمراسلات</a><a href="#contact">اتصل بالوزارة</a>
 </nav>
@@ -161,16 +167,20 @@ footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 <footer><div class="wrap"><p>© وزارة الخارجية - مملكة أفريقستان العربية الإسلامية.</p><p>هذا الموقع واجهة تعريفية وتواصلية لمشروع أفريقستان، ولا يثبت قيام دولة ذات سيادة أو اعترافاً دولياً أو اعتماداً دبلوماسياً.</p><p>تُستخدم بيانات نموذج المراسلة لغرض الرد على الرسائل عبر خدمة استقبال خارجية.</p></div></footer>
 <script>
 
-const slides=[...document.querySelectorAll(".slide")],dots=[...document.querySelectorAll(".dot")];let current=0,timer;
-function showSlide(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle("active",i===current));dots.forEach((d,i)=>d.classList.toggle("active",i===current));}
-function restartGallery(){clearInterval(timer);timer=setInterval(()=>showSlide(current+1),5000)}
-// Preload the complete slideshow so every transition is ready when it appears.
-slides.forEach(slide=>{const img=slide.querySelector("img");if(img){img.loading="eager";const preload=new Image();preload.src=img.currentSrc||img.src;}})
-dots.forEach((dot,i)=>dot.addEventListener("click",()=>{showSlide(i);restartGallery()}));
-document.getElementById("galleryPrev")?.addEventListener("click",()=>{showSlide(current-1);restartGallery()});
-document.getElementById("galleryNext")?.addEventListener("click",()=>{showSlide(current+1);restartGallery()});
-document.querySelectorAll(".slide img").forEach(img=>img.addEventListener("error",()=>{if(img.dataset.fallback && img.src!==img.dataset.fallback){img.src=img.dataset.fallback;img.dataset.fallback=""}else{img.closest(".slide").classList.add("image-unavailable")}}));
-restartGallery();
+
+const headerImages=[
+"https://st3.idealista.it/news/archivie/styles/fullwidth_xl/public/2026-02/1_bir-tawil.jpg?VersionId=gkztARckhvDyR1Wswu5JqRQh3BnMUDcx&itok=PoCyQzel",
+"https://i.guim.co.uk/img/media/728735546f4e594d60b6548814f98e87e73f8833/0_344_5184_3111/master/5184.jpg?auto=format&fit=crop&height=900&quality=85&s=ed269712ba1c3172b928b5b2a60a0d90&width=1200",
+"https://commonplacefacts.files.wordpress.com/2023/03/bir-tawil.jpg",
+"https://substackcdn.com/image/fetch/%24s_%21sO6G%21%2Cw_1456%2Cc_limit%2Cf_auto%2Cq_auto%3Agood%2Cfl_progressive%3Asteep/https%3A/substack-post-media.s3.amazonaws.com/public/images/593bb9cc-a36b-4354-8ccb-43f9c36fd719_2048x1365.jpeg",
+"https://saharaoverland.files.wordpress.com/2018/01/birtrig.jpg?w=1200"
+];
+const headerLayers=[...document.querySelectorAll(".header-bg-layer")];let headerIndex=0,headerLayer=0;
+function setHeaderBackground(index){const next=1-headerLayer,img=new Image();img.onload=()=>{headerLayers[next].style.backgroundImage="url('"+headerImages[index]+"')";headerLayers[next].classList.add("visible");headerLayers[headerLayer].classList.remove("visible");headerLayer=next;};img.onerror=()=>{const fallback="https://commonplacefacts.files.wordpress.com/2023/03/bir-tawil.jpg";if(headerImages[index]!==fallback){const retry=new Image();retry.onload=()=>{headerLayers[next].style.backgroundImage="url('"+fallback+"')";headerLayers[next].classList.add("visible");headerLayers[headerLayer].classList.remove("visible");headerLayer=next;};retry.src=fallback;}};img.src=headerImages[index];}
+setHeaderBackground(0);headerImages.slice(1).forEach(src=>{const image=new Image();image.src=src;});
+setInterval(()=>{headerIndex=(headerIndex+1)%headerImages.length;setHeaderBackground(headerIndex);},5000);
+
+
 
 document.querySelectorAll(".send-form").forEach(form=>form.addEventListener("submit",async event=>{
 event.preventDefault();const status=form.querySelector(".status"),button=form.querySelector("button[type=submit]");if(!form.reportValidity())return;
