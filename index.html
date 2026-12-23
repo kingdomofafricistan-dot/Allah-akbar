@@ -65,8 +65,7 @@ header .wrap{position:relative;z-index:2}
 header:before{width:560px;height:560px;left:-180px;top:-250px;border-color:#e8d6a833}
 header:after{width:390px;height:390px;left:-90px;top:-165px;border-color:#e8d6a822}
 header .wrap{position:relative;z-index:1}
-.welcome-audio{margin-top:18px;padding:10px 17px;border:1px solid #e8d6a8;border-radius:30px;background:rgba(4,20,29,.58);color:#fff;font:700 13px 'Cairo',sans-serif;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,transform .2s}
-.welcome-audio:hover{background:rgba(201,170,104,.28);transform:translateY(-2px)}
+
 
 h1{font-size:clamp(44px,7vw,78px);text-shadow:0 5px 24px #0007}
 .motto{font-size:clamp(19px,3vw,25px)}
@@ -106,9 +105,7 @@ footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 
 .landscape,.landscape-head,.slide-frame,.gallery-controls{display:none!important}
 
-.welcome-audio{margin-top:17px;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border:1px solid #ffffff88;border-radius:30px;background:#ffffff18;color:#fff;font:700 13px 'Cairo',sans-serif;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
-.welcome-audio:hover{background:#ffffff30;border-color:#e8d6a8}
-.welcome-audio:focus-visible{outline:2px solid #e8d6a8;outline-offset:3px}
+
 </style>
 </head>
 <body>
@@ -120,7 +117,6 @@ footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 <h1>وزارة الخارجية</h1>
 <p class="motto">مملكة أفريقستان العربية الإسلامية</p>
 <p>الدين ثم المملكة</p>
-<button type="button" class="welcome-audio" id="welcomeAudio" aria-label="ابدأ الموقع واستمع إلى رسالة الترحيب">🔊 ابدأ واستمع للترحيب</button>
 </div><div class="header-background" aria-hidden="true"><div class="header-bg-layer visible"></div><div class="header-bg-layer"></div></div></header>
 <nav class="wrap" aria-label="التنقل الرئيسي">
 <a href="#about">عن الوزارة</a><a href="#relations">العلاقات الخارجية</a><a href="#statements">البيانات والإعلانات</a><a href="#protocol">المراسم والمراسلات</a><a href="#contact">اتصل بالوزارة</a>
@@ -191,71 +187,55 @@ function setHeaderBackground(index){const next=1-headerLayer,img=new Image();img
 setHeaderBackground(0);headerImages.slice(1).forEach(src=>{const image=new Image();image.src=src;});
 
 setInterval(()=>{headerIndex=(headerIndex+1)%headerImages.length;setHeaderBackground(headerIndex);},5000);
-// Game-style audio unlock: speech starts only inside the visitor's first real interaction.
-const welcomeButton=document.getElementById("welcomeAudio");
+// Start the welcome message on the visitor's first page movement/gesture.
 const welcomeText="مرحباً بكم في الموقع الرسمي لمملكة أفريقستان العربية الإسلامية. الدين ثم المملكة.";
 let welcomeStarted=false;
-let welcomePending=false;
-let audioUnlocked=false;
+let welcomeAttempted=false;
 
-function startWelcomeFromGesture(){
- if(welcomeStarted||welcomePending||!("speechSynthesis" in window))return;
- welcomePending=true;
+function playWelcome(){
+ if(welcomeStarted||welcomeAttempted||!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;
+ welcomeAttempted=true;
  try{
-  // Unlock Web Audio on the same user gesture, as browser games commonly do.
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(AudioContextClass&&!audioUnlocked){
-   const audioContext=new AudioContextClass();
-   if(audioContext.state==="suspended")audioContext.resume();
-   const oscillator=audioContext.createOscillator();
-   const gain=audioContext.createGain();
-   gain.gain.value=0;
-   oscillator.connect(gain);
-   gain.connect(audioContext.destination);
-   oscillator.start();
-   oscillator.stop(audioContext.currentTime+0.015);
-   audioUnlocked=true;
-  }
-  const message=new SpeechSynthesisUtterance(welcomeText);
-  message.lang="ar-EG";
-  message.rate=.9;
-  message.pitch=1;
-  const voices=window.speechSynthesis.getVoices();
-  const arabicVoice=voices.find(v=>/^ar(-EG|_EG)$/i.test(v.lang))||voices.find(v=>/^ar([-_]|$)/i.test(v.lang));
-  if(arabicVoice)message.voice=arabicVoice;
-  message.onstart=()=>{
-   welcomeStarted=true;
-   welcomePending=false;
-   if(welcomeButton)welcomeButton.textContent="🔊 إعادة الترحيب";
+  const synth=window.speechSynthesis;
+  if(synth.paused)synth.resume();
+  const utterance=new SpeechSynthesisUtterance(welcomeText);
+  utterance.lang="ar-EG";
+  utterance.rate=0.88;
+  utterance.pitch=1;
+  utterance.volume=1;
+  const voices=synth.getVoices();
+  const voice=voices.find(v=>/^ar[-_]eg$/i.test(v.lang))
+    ||voices.find(v=>/^ar([-_]|$)/i.test(v.lang));
+  if(voice)utterance.voice=voice;
+  utterance.onstart=()=>{welcomeStarted=true;};
+  utterance.onerror=()=>{
+   // Retry once with the browser's default voice if the selected voice fails.
+   if(voice&&!welcomeStarted){
+    try{
+     const fallback=new SpeechSynthesisUtterance(welcomeText);
+     fallback.lang="ar";
+     fallback.rate=0.88;
+     fallback.volume=1;
+     fallback.onstart=()=>{welcomeStarted=true;};
+     synth.speak(fallback);
+    }catch(e){}
+   }
   };
-  message.onend=()=>{welcomePending=false;};
-  message.onerror=()=>{
-   welcomePending=false;
-   if(welcomeButton)welcomeButton.textContent="🔊 اضغط لتشغيل الترحيب";
-  };
-  window.speechSynthesis.speak(message);
+  synth.speak(utterance);
  }catch(error){
-  welcomePending=false;
-  if(welcomeButton)welcomeButton.textContent="🔊 اضغط لتشغيل الترحيب";
+  welcomeAttempted=false;
  }
 }
 
-// The first tap, click, or key press starts the greeting directly within the gesture.
-function firstInteraction(){
- startWelcomeFromGesture();
+// On phones, touchstart fires as the user begins the swipe; on desktop use wheel/pointer.
+function firstMovement(){
+ if(welcomeStarted||welcomeAttempted)return;
+ playWelcome();
 }
-document.addEventListener("pointerdown",firstInteraction,{once:true});
-document.addEventListener("keydown",firstInteraction,{once:true});
-document.addEventListener("touchstart",firstInteraction,{once:true,passive:true});
-
-welcomeButton?.addEventListener("click",()=>{
- if(welcomeStarted){
-  window.speechSynthesis.cancel();
-  welcomeStarted=false;
-  welcomePending=false;
- }
- startWelcomeFromGesture();
-});
+document.addEventListener("touchstart",firstMovement,{once:true,capture:true,passive:true});
+document.addEventListener("pointerdown",firstMovement,{once:true,capture:true});
+document.addEventListener("wheel",firstMovement,{once:true,capture:true,passive:true});
+document.addEventListener("keydown",firstMovement,{once:true,capture:true});
 document.querySelectorAll(".send-form").forEach(form=>form.addEventListener("submit",async event=>{
 event.preventDefault();const status=form.querySelector(".status"),button=form.querySelector("button[type=submit]");if(!form.reportValidity())return;
 button.disabled=true;button.textContent="جارٍ الإرسال...";status.className="status";status.textContent="يُرجى الانتظار...";
