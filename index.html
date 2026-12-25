@@ -106,9 +106,16 @@ footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 .landscape,.landscape-head,.slide-frame,.gallery-controls{display:none!important}
 
 
+
+.skip-link{position:fixed;top:10px;right:10px;z-index:10001;transform:translateY(-160%);padding:10px 16px;border-radius:6px;background:#fff;color:#071b2a;font-weight:800;box-shadow:0 4px 18px #0003;text-decoration:none}
+.skip-link:focus{transform:translateY(0)}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #c9aa68;outline-offset:3px}
+#main-content{scroll-margin-top:88px}
+@media(max-width:600px){#main-content{scroll-margin-top:74px}}
 </style>
 </head>
-<body>
+<body id="page-top">
+<a class="skip-link" href="#main-content">تجاوز إلى المحتوى الرئيسي</a>
 <div class="welcome-overlay" role="status" aria-label="رسالة ترحيب"><div class="welcome-message"><strong>مرحبًا بكم في الموقع الرسمي لمملكة أفريقستان العربية الإسلامية.</strong><p>يسعدنا استقبالكم، ونتمنى لكم تجربة ممتعة في تصفح موقعنا والتعرف على المملكة ومبادراتها.</p><span>الدين ثم المملكة.</span></div></div>
 <div class="flag" aria-hidden="true"></div>
 
@@ -122,7 +129,7 @@ footer{margin-top:70px;padding:42px 0;border-top-width:5px}
 <nav class="wrap" aria-label="التنقل الرئيسي">
 <a href="#about">عن الوزارة</a><a href="#relations">العلاقات الخارجية</a><a href="#statements">البيانات والإعلانات</a><a href="#protocol">المراسم والمراسلات</a><a href="#contact">اتصل بالوزارة</a>
 </nav>
-<main class="wrap">
+<main class="wrap" id="main-content">
 
 <div class="hero">
 <h2>بوابة وزارة الخارجية</h2>
